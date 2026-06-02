@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quản lý tài khoản</title>
+  </head>
+  <body>
+    <h2>Đăng ký tài khoản</h2>
+
+    <table>
+      <tr>
+        <td>Họ tên</td>
+        <td><input type="text" id="name" /></td>
+      </tr>
+
+      <tr>
+        <td>Email</td>
+        <td><input type="email" id="email" /></td>
+      </tr>
+
+      <tr>
+        <td>SĐT</td>
+        <td><input type="text" id="phone" /></td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <button onclick="them()">Thêm</button>
+          <button onclick="capNhat()">Cập nhật</button>
+        </td>
+      </tr>
+    </table>
+
+    <br />
+
+    <table border="1" cellpadding="10" id="bang">
+      <tr>
+        <th>Họ tên</th>
+        <th>Email</th>
+        <th>SĐT</th>
+        <th>Thao tác</th>
+      </tr>
+    </table>
+
+    <script>
+      let dongDangSua = null;
+
+      function them() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let phone = document.getElementById("phone").value;
+
+        if (name == "" || email == "" || phone == "") {
+          alert("Vui lòng nhập đầy đủ thông tin");
+          return;
+        }
+
+        let table = document.getElementById("bang");
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = name;
+        row.insertCell(1).innerHTML = email;
+        row.insertCell(2).innerHTML = phone;
+
+        row.insertCell(3).innerHTML = `
+    <button onclick="sua(this)">Sửa</button>
+    <button onclick="xoa(this)">Xóa</button>
+    `;
+
+        xoaTrang();
+      }
+
+      function xoa(button) {
+        let row = button.parentNode.parentNode;
+
+        row.remove();
+      }
+
+      function sua(button) {
+        dongDangSua = button.parentNode.parentNode;
+
+        document.getElementById("name").value = dongDangSua.cells[0].innerHTML;
+
+        document.getElementById("email").value = dongDangSua.cells[1].innerHTML;
+
+        document.getElementById("phone").value = dongDangSua.cells[2].innerHTML;
+      }
+
+      function capNhat() {
+        if (dongDangSua == null) {
+          alert("Chọn dòng cần sửa");
+          return;
+        }
+
+        dongDangSua.cells[0].innerHTML = document.getElementById("name").value;
+
+        dongDangSua.cells[1].innerHTML = document.getElementById("email").value;
+
+        dongDangSua.cells[2].innerHTML = document.getElementById("phone").value;
+
+        xoaTrang();
+
+        dongDangSua = null;
+      }
+
+      function xoaTrang() {
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("phone").value = "";
+      }
+    </script>
+  </body>
+</html>
